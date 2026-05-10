@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sản phẩm Lazada</title>
+</head>
+<body>
+    <h1>Sản phẩm Lazada</h1>
+    <ul>
+        {% for p in products %}
+        <div style="border:1px solid #ccc; padding:10px;width:250px;margin:10px;float:left;">
+            <img src="{{p.img}}" width="200">
+            <h3>{{p.title}}</h3>
+            <p>Giá: {{p.price}}</p>
+            <p>Đã bán: {{p.sold}}</p>
+            <p>Đánh giá: {{p.rating}}</p>
+            <a href="{{p.link}}" target="_blank">Xem sản phẩm</a>
+        </div>
+        {% endfor %}
+    </ul>
+</body>
+</html>

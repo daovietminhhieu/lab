@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tổng hợp tin tức</title>
+</head>
+<body>
+    <h1>Tin tức tổng hợp</h1>
+    <button id="load-vne">Tải tin VNExpress</button>
+    <button id="load-tn">Tải tin Thanh niên</button>
+    <div id="news"></div>
+    <script>
+        // Kiểm tra nếu đang mở bằng file://
+        if (window.location.protocol === 'file:') {
+            alert('CẢNH BÁO: Bạn đang mở file trực tiếp! Vui lòng truy cập http://127.0.0.1:5000 để ứng dụng hoạt động đúng.');
+        }
+
+        function renderNews(data) {
+            let html = "";
+            data.forEach(item => {
+                html += `
+                    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+                        <h2>${item.title}</h2>
+                        <p>${item.summary}</p>
+                        <a href="${item.link}" target="_blank">Xem chi tiết</a>
+                    </div>
+                `;
+            });
+            document.getElementById("news").innerHTML = html;
+        }
+        document.getElementById("load-vne").onclick = function() {
+            document.getElementById("news").innerHTML = "Đang tải tin VNExpress...";
+            fetch("http://127.0.0.1:5000/api/news/vnexpress")
+                .then(response => {
+                    if (!response.ok) throw new Error("Lỗi server: " + response.status);
+                    return response.json();
+                })
+                .then(data => renderNews(data))
+                .catch(error => {
+                    document.getElementById("news").innerHTML = "Lỗi: " + error.message;
+                });
+        }
+        document.getElementById("load-tn").onclick = function() {
+            document.getElementById("news").innerHTML = "Đang tải tin Thanh Niên...";
+            fetch("http://127.0.0.1:5000/api/news/thanhnien")
+                .then(response => {
+                    if (!response.ok) throw new Error("Lỗi server: " + response.status);
+                    return response.json();
+                })
+                .then(data => renderNews(data))
+                .catch(error => {
+                    document.getElementById("news").innerHTML = "Lỗi: " + error.message;
+                });
+        }
+    </script>
+</body>
+</html>
